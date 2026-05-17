@@ -1,0 +1,19 @@
+{
+  "name": "@openclaw/parallel-research",
+  "version": "2026.5.17",
+  "private": true,
+  "description": "MapReduce-style parallel research and heterogeneous delegation plugin for OpenClaw",
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "typebox": "1.1.37"
+  },
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

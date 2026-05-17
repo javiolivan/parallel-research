@@ -1,0 +1,53 @@
+{
+  "id": "parallel-research",
+  "activation": {
+    "onStartup": true
+  },
+  "name": "Parallel Research",
+  "description": "MapReduce-style parallel research and heterogeneous delegation. Spawns multiple sub-agents to process tasks concurrently, then consolidates structured results.",
+  "contracts": {
+    "tools": ["parallel_research", "parallel_delegate"]
+  },
+  "toolMetadata": {
+    "parallel_research": { "optional": true },
+    "parallel_delegate": { "optional": true }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "maxConcurrency": {
+        "type": "number",
+        "description": "Max parallel sub-agents per tool invocation. Default 5.",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "defaultTimeoutSeconds": {
+        "type": "number",
+        "description": "Default per-task timeout in seconds. Default 120.",
+        "minimum": 10,
+        "maximum": 600
+      },
+      "maxInputs": {
+        "type": "number",
+        "description": "Max inputs per parallel_research call. Default 50.",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "maxRetries": {
+        "type": "number",
+        "description": "Max retries per failed task. Default 1.",
+        "minimum": 0,
+        "maximum": 3
+      },
+      "defaultModel": {
+        "type": "string",
+        "description": "Model override for sub-agent tasks. Uses parent model if unset."
+      },
+      "defaultThinking": {
+        "type": "string",
+        "description": "Thinking level for sub-agent tasks."
+      }
+    }
+  }
+}
